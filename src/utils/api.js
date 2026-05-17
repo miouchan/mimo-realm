@@ -14,7 +14,7 @@ export function createMiMoClient(apiKey) {
         model,
         messages,
         stream: true,
-        temperature: options.temperature ?? 0.85,
+        temperature: options.temperature ?? 0.7,
         max_tokens: options.max_tokens ?? 4096,
       }),
     });

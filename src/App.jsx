@@ -1,71 +1,51 @@
 import { useState } from 'react';
-import ParticleBackground from './components/ParticleBackground';
-import LandingPage from './pages/LandingPage';
-import CharacterCreation from './pages/CharacterCreation';
-import GamePage from './pages/GamePage';
-import GameOverPage from './pages/GameOverPage';
-import { createCharacter } from './utils/gameEngine';
-
-const SCREENS = {
-  LANDING: 'landing',
-  CREATE: 'create',
-  GAME: 'game',
-  GAME_OVER: 'gameover',
-};
+import Navbar from './components/Navbar';
+import MatrixBackground from './components/MatrixBackground';
+import HomePage from './pages/HomePage';
+import ModulesPage from './pages/ModulesPage';
+import ExplorerPage from './pages/ExplorerPage';
+import AIAssistantPage from './pages/AIAssistantPage';
+import TokenomicsPage from './pages/TokenomicsPage';
 
 export default function App() {
-  const [screen, setScreen] = useState(SCREENS.LANDING);
-  const [character, setCharacter] = useState(null);
+  const [currentPage, setCurrentPage] = useState('home');
+  const [walletConnected, setWalletConnected] = useState(false);
 
-  const handleStartGame = () => setScreen(SCREENS.CREATE);
-
-  const handleCharacterCreated = (name, race, charClass) => {
-    const newChar = createCharacter(name, race, charClass);
-    setCharacter(newChar);
-    setScreen(SCREENS.GAME);
+  const handleNavigate = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleUpdateCharacter = (updated) => setCharacter(updated);
-
-  const handleGameOver = (finalChar) => {
-    setCharacter(finalChar);
-    setScreen(SCREENS.GAME_OVER);
+  const handleConnectWallet = () => {
+    setWalletConnected(!walletConnected);
   };
 
-  const handleRestart = () => {
-    setCharacter(null);
-    setScreen(SCREENS.CREATE);
-  };
-
-  const handleHome = () => {
-    setCharacter(null);
-    setScreen(SCREENS.LANDING);
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'modules':
+        return <ModulesPage />;
+      case 'explorer':
+        return <ExplorerPage />;
+      case 'ai':
+        return <AIAssistantPage />;
+      case 'tokenomics':
+        return <TokenomicsPage />;
+      default:
+        return <HomePage onNavigate={handleNavigate} />;
+    }
   };
 
   return (
-    <div className="relative min-h-screen">
-      <ParticleBackground />
+    <div className="min-h-screen bg-net-bg text-net-text relative">
+      <MatrixBackground />
       <div className="relative z-10">
-        {screen === SCREENS.LANDING && (
-          <LandingPage onStartGame={handleStartGame} />
-        )}
-        {screen === SCREENS.CREATE && (
-          <CharacterCreation onComplete={handleCharacterCreated} />
-        )}
-        {screen === SCREENS.GAME && character && (
-          <GamePage
-            character={character}
-            onUpdateCharacter={handleUpdateCharacter}
-            onGameOver={handleGameOver}
-          />
-        )}
-        {screen === SCREENS.GAME_OVER && character && (
-          <GameOverPage
-            character={character}
-            onRestart={handleRestart}
-            onHome={handleHome}
-          />
-        )}
+        <Navbar
+          currentPage={currentPage}
+          onNavigate={handleNavigate}
+          walletConnected={walletConnected}
+          onConnectWallet={handleConnectWallet}
+        />
+        {renderPage()}
       </div>
     </div>
   );
