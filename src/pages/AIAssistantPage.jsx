@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Bot, User, Sparkles, Trash2, Settings } from 'lucide-react';
+import Markdown from 'react-markdown';
 
 const SYSTEM_PROMPT = `You are MiMo AI Assistant, an advanced AI powered by Xiaomi MiMo V2.5 Pro. You specialize in:
 - Explaining blockchain and metaprotocol concepts
@@ -229,8 +230,8 @@ export default function AIAssistantPage() {
                   </div>
                 )}
                 <div className={msg.role === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'}>
-                  <div className="whitespace-pre-wrap text-sm leading-relaxed">
-                    {msg.content}
+                  <div className="text-sm leading-relaxed prose prose-invert prose-sm max-w-none prose-code:text-net-cyan prose-code:bg-net-surface prose-code:px-1 prose-code:rounded prose-pre:bg-net-surface prose-pre:border prose-pre:border-net-border prose-strong:text-net-text">
+                    <Markdown>{msg.content}</Markdown>
                     {msg.streaming && (
                       <span className="inline-block w-1.5 h-4 bg-net-cyan ml-0.5 animate-pulse" />
                     )}
