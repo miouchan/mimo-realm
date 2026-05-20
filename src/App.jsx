@@ -4,6 +4,7 @@ import LandingPage from './pages/LandingPage';
 import CharacterCreation from './pages/CharacterCreation';
 import GamePage from './pages/GamePage';
 import GameOverPage from './pages/GameOverPage';
+import FishingApp from './fishing/FishingApp';
 import { createCharacter } from './utils/gameEngine';
 
 const SCREENS = {
@@ -11,6 +12,7 @@ const SCREENS = {
   CREATE: 'create',
   GAME: 'game',
   GAME_OVER: 'gameover',
+  FISHING: 'fishing',
 };
 
 export default function App() {
@@ -42,12 +44,14 @@ export default function App() {
     setScreen(SCREENS.LANDING);
   };
 
+  const handleFishing = () => setScreen(SCREENS.FISHING);
+
   return (
     <div className="relative min-h-screen">
       <ParticleBackground />
       <div className="relative z-10">
         {screen === SCREENS.LANDING && (
-          <LandingPage onStartGame={handleStartGame} />
+          <LandingPage onStartGame={handleStartGame} onFishing={handleFishing} />
         )}
         {screen === SCREENS.CREATE && (
           <CharacterCreation onComplete={handleCharacterCreated} />
@@ -65,6 +69,9 @@ export default function App() {
             onRestart={handleRestart}
             onHome={handleHome}
           />
+        )}
+        {screen === SCREENS.FISHING && (
+          <FishingApp onBack={handleHome} />
         )}
       </div>
     </div>
