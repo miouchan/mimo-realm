@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Settings, Scroll, Swords, Eye, Mic, Brain, ExternalLink, Key, Save, Check } from 'lucide-react';
 
-export default function LandingPage({ onStartGame, onSettings }) {
+export default function LandingPage({ onStartGame, onSettings, onFishing }) {
   const [showSettings, setShowSettings] = useState(false);
   const [apiKey, setApiKey] = useState(localStorage.getItem('mimo_api_key') || '');
   const [saved, setSaved] = useState(false);
@@ -95,6 +95,14 @@ export default function LandingPage({ onStartGame, onSettings }) {
             className="px-10 py-4 bg-gradient-to-r from-realm-gold-dark to-realm-gold text-realm-dark font-bold rounded-xl text-lg hover:opacity-90 transition-all gold-glow font-[Cinzel] flex items-center gap-2"
           >
             <Play className="w-5 h-5" /> Begin Adventure
+          </button>
+
+          <button
+            onClick={onFishing}
+            className="px-8 py-3 bg-gradient-to-r from-blue-700 to-cyan-600 text-white font-bold rounded-xl text-base hover:opacity-90 transition-all font-[Cinzel] flex items-center gap-2 shadow-lg"
+            style={{ boxShadow: '0 0 20px rgba(74,154,224,0.3)' }}
+          >
+            🎣 Pixel Fisher
           </button>
 
           <button
